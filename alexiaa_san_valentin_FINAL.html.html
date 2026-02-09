@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Alexia 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; height:100vh; overflow:hidden;
+  display:flex; justify-content:center; align-items:center;
+  background:linear-gradient(#ffd1e8,#fff5fa);
+  font-family:'Poppins',sans-serif;
+}
+.heart{
+  position:absolute; top:-10px; color:#ff4d88;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh);opacity:0}}
+
+.confetti{
+  position:fixed; width:10px; height:10px;
+  animation:confetti 3s linear forwards;
+}
+@keyframes confetti{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+.card{
+  background:#fff; width:380px; padding:26px;
+  border-radius:22px; text-align:center;
+  box-shadow:0 18px 35px rgba(0,0,0,.18);
+}
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:42px; color:#b30059;
+}
+.buttons{position:relative;height:140px}
+button{
+  border:none;border-radius:30px;
+  padding:12px 22px;font-size:16px;
+  cursor:pointer;
+}
+#yes{background:#ff4d88;color:#fff}
+#no{background:#eee;position:absolute;left:55%;top:60px}
+
+#message{min-height:36px;color:#b30059;font-weight:600}
+#countdown{margin:10px 0;font-weight:600;color:#a80052}
+
+.success{
+  font-family:'Great Vibes',cursive;
+  font-size:28px;color:#b30059;
+  line-height:1.25;
+}
+
+.gif{
+  width:140px;
+  border-radius:14px;
+  display:none;
+  margin:10px auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- música -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/09/audio_4f53f0e6c2.mp3">
+</audio>
+
+<!-- sonido travieso -->
+<audio id="noSound">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_aa2c1c3f6b.mp3">
+</audio>
+
+<div class="card">
+  🎻 <button onclick="toggleMusic()">Música</button>
+
+  <h1>Alexia 💖</h1>
+
+  <p>
+    De verdad me harías muy feliz si este año<br>
+    me das la oportunidad de ser tu <b>San Valentín</b> 💖<br><br>
+    ¿Qué dices?
+  </p>
+
+  <div id="countdown"></div>
+
+  <!-- GIF NO -->
+  <img id="catNo" class="gif"
+    src="https://media1.tenor.com/m/xCO75gIMoCoAAAAd/catsad-sad.gif">
+
+  <!-- GIF SÍ -->
+  <img id="catYes" class="gif"
+    src="https://media1.tenor.com/m/fitGu2TwtHoAAAAd/cat-hyppy.gif">
+
+  <div class="buttons">
+    <button id="yes">Sí 💖</button>
+    <button id="no">No 🙃</button>
+  </div>
+
+  <div id="message"></div>
+</div>
+
+<script>
+// corazones
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart'; h.textContent='❤️';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(14+Math.random()*22)+'px';
+  h.style.animationDuration=(2+Math.random()*3)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},300);
+
+// música
+function toggleMusic(){
+  const m=document.getElementById('music');
+  m.paused?m.play():m.pause();
+}
+
+// botón NO travieso + gato triste
+const noBtn=document.getElementById('no');
+const msg=document.getElementById('message');
+const catNo=document.getElementById('catNo');
+const noSound=document.getElementById('noSound');
+
+const jokes=[
+ "JAJAJA sabía que ibas a picarle 😆",
+ "Ese no no cuenta 🙈",
+ "Creo que querías decir que sí 😏",
+ "El botón está de broma hoy 😂"
+];
+
+function moveNo(){
+  noBtn.style.left=Math.random()*230+'px';
+  noBtn.style.top=(40+Math.random()*90)+'px';
+  msg.textContent=jokes[Math.floor(Math.random()*jokes.length)];
+  noSound.play();
+  catNo.style.display="block";
+  setTimeout(()=>catNo.style.display="none",1500);
+}
+noBtn.onmouseover=moveNo;
+noBtn.onclick=moveNo;
+
+// confeti
+function confetti(){
+  const colors=['#ff4d88','#ffd1e8','#fff'];
+  for(let i=0;i<100;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.borderRadius='50%';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+// botón SÍ → mensaje final + gato feliz
+document.getElementById('yes').onclick=()=>{
+  confetti();
+  document.querySelector('.card').innerHTML=`
+    <img class="gif" style="display:block"
+      src="https://media1.tenor.com/m/fitGu2TwtHoAAAAd/cat-hyppy.gif">
+    <div class="success">
+      Sé que vamos fluyendo,<br>
+      pero de verdad quiero esforzarme<br>
+      para que seas mi <b>14 de febrero</b> siempre 💖<br><br>
+
+      El plan es ir a <b>cenar</b> 🍽️<br>
+      y tener una <b>date linda</b> ✨<br><br>
+
+      Tú solo ponte bonita 😌💫<br>
+      de lo demás me encargo yo.<br><br>
+
+      Paso por ti a tu casa<br>
+      el <b>14 de febrero</b><br>
+      a las <b>7:00 pm</b> 🌙
+    </div>`;
+};
+
+// contador al 14 de febrero 7:00 pm
+function countdown(){
+  const now=new Date();
+  const t=new Date(now.getFullYear(),1,14,19,0,0);
+  if(t<now)t.setFullYear(t.getFullYear()+1);
+  const d=t-now;
+  document.getElementById('countdown').textContent=
+   `⏳ Faltan ${Math.floor(d/36e5)}h ${Math.floor(d/6e4)%60}m ${Math.floor(d/1000)%60}s`;
+}
+setInterval(countdown,1000); countdown();
+</script>
+
+</body>
+</html>
